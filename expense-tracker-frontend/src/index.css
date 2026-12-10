@@ -1,0 +1,625 @@
+/* ========================================================
+   GLOBAL & THEME VARIABLES
+======================================================== */
+:root {
+    --bg-app: #0e110f;
+    --bg-sidebar: #121513;
+    --bg-card: #161917;
+    --bg-card-hover: #1c201d;
+    --border-color: #242926;
+    --border-focus: #5bb38c;
+    --text-main: #f0ede6;
+    --text-muted: #8c908b;
+    --accent-mint: #5bb38c;
+    --accent-mint-hover: #4ea37c;
+    --accent-mint-dim: rgba(91, 179, 140, 0.15);
+    --accent-gold: #d4973b;
+    --btn-delete-bg: #2b1818;
+    --btn-delete-text: #f87171;
+    --btn-edit-bg: #222624;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+    font-family: 'Newsreader', Georgia, serif;
+}
+
+/* ========================================================
+   LAYOUT & SIDEBAR
+======================================================== */
+.ledger-app {
+    background-color: var(--bg-app);
+    min-height: 100vh;
+}
+
+.ledger-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+}
+
+.ledger-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.ledger-logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: var(--accent-mint);
+    color: #0e110f;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.ledger-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.ledger-nav-link:hover {
+    background-color: #1a1e1b;
+    color: var(--text-main);
+}
+
+.ledger-nav-link.active {
+    background-color: var(--accent-mint);
+    color: #0e110f !important;
+    font-weight: 600;
+}
+
+.ledger-theme-toggle {
+    display: flex;
+    background-color: #161917;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.ledger-theme-toggle button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ledger-theme-toggle button.active {
+    background-color: var(--accent-mint);
+    color: #0e110f;
+    font-weight: 600;
+}
+
+.ledger-session {
+    color: #6d726d;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ledger-logout {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.ledger-logout:hover {
+    color: var(--text-main);
+}
+
+.ledger-main {
+    padding: 48px 56px;
+    flex: 1;
+    max-width: 1400px;
+}
+
+/* ========================================================
+   HEADINGS & BUTTONS
+======================================================== */
+.page-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.btn-add-expense {
+    background-color: var(--accent-mint);
+    color: #0e110f;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.btn-add-expense:hover {
+    background-color: var(--accent-mint-hover);
+}
+
+/* ========================================================
+   CARDS & STATS
+======================================================== */
+.ledger-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 24px 28px;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.stat-subtext {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.badge-budget-status {
+    display: inline-block;
+    background-color: var(--accent-mint-dim);
+    color: var(--accent-mint);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 4px;
+}
+
+.badge-budget-exceeded {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* ========================================================
+   EXPENSE ROW ITEMS
+======================================================== */
+.expense-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.expense-item-row:last-child {
+    border-bottom: none;
+}
+
+.expense-indicator {
+    width: 4px;
+    height: 28px;
+    background-color: var(--accent-gold);
+    border-radius: 4px;
+    margin-right: 14px;
+}
+
+.expense-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+.expense-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.expense-amount {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-right: 16px;
+}
+
+.btn-pill-edit {
+    background-color: var(--btn-edit-bg);
+    border: 1px solid var(--border-color);
+    color: #d1d5db;
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-pill-edit:hover {
+    background-color: #2b312e;
+    color: #fff;
+}
+
+.btn-pill-delete {
+    background-color: var(--btn-delete-bg);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    color: var(--btn-delete-text);
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-pill-delete:hover {
+    background-color: #3b1e1e;
+}
+
+/* ========================================================
+   PROGRESS BAR
+======================================================== */
+.category-progress-track {
+    width: 100%;
+    height: 6px;
+    background-color: #222724;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.category-progress-fill {
+    height: 100%;
+    background-color: var(--accent-mint);
+    border-radius: 4px;
+}
+
+/* ========================================================
+   MODAL & FORM CONTROLS
+======================================================== */
+.ledger-input,
+.ledger-select {
+    background-color: #111412 !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+}
+
+.ledger-input:focus,
+.ledger-select:focus {
+    border-color: var(--accent-mint) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--accent-mint-dim) !important;
+}
+
+/* ========================================================
+   DARK THEME INPUT & LABEL VISIBILITY FIX
+======================================================== */
+
+/* 1. Make field labels crisp and readable */
+.form-label,
+.auth-form-card label,
+.ledger-card label {
+    color: #b0b5af !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    margin-bottom: 6px !important;
+}
+
+/* 2. Make placeholders clearly visible inside the input */
+.ledger-input::placeholder {
+    color: #636b65 !important;
+    opacity: 1 !important;
+}
+
+/* 3. Make text crisp when typing */
+.ledger-input {
+    color: #f0ede6 !important;
+    background-color: #121513 !important;
+    border: 1px solid #262c28 !important;
+}
+
+/* 4. Fix Bootstrap's default dark-grey muted text */
+.text-muted {
+    color: #919792 !important;
+}
+
+/* 5. Checkbox accent & label */
+.auth-form-card input[type="checkbox"] {
+    accent-color: var(--accent-mint);
+    width: 15px;
+    height: 15px;
+}
+
+/* ========================================================
+   MODAL DARK THEME OVERRIDE (MUI DIALOG)
+======================================================== */
+.MuiDialog-paper {
+    background-color: #161917 !important;
+    background-image: none !important;
+    color: #f0ede6 !important;
+    border: 1px solid #242926 !important;
+    border-radius: 18px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7) !important;
+}
+
+.MuiDialogTitle-root {
+    color: #f0ede6 !important;
+}
+
+.MuiDialogContent-root {
+    color: #f0ede6 !important;
+    padding: 16px 0 8px 0 !important;
+}
+
+/* Dark blurred background backdrop */
+.MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.75) !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+
+
+/* ========================================================
+   SPLIT-SCREEN AUTH PAGES (LOGIN & REGISTER)
+======================================================== */
+.auth-split-wrapper {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--bg-app);
+}
+
+/* Left Hero Banner */
+.auth-hero-side {
+    flex: 1;
+    background-color: #5bb38c;
+    background-image:
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.08) 28%, transparent 29%),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 51%),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 72%, transparent 73%);
+    color: #0e1e16;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-hero-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #0e1e16;
+}
+
+.auth-hero-logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: #0e1e16;
+    color: #5bb38c;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.auth-hero-content {
+    max-width: 480px;
+    margin: auto 0;
+}
+
+.auth-hero-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    color: #0c1812;
+    margin-bottom: 24px;
+}
+
+.auth-hero-subtitle {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #1a3829;
+}
+
+.auth-hero-footer {
+    font-size: 14px;
+    color: #1a3829;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Right Form Container */
+.auth-form-side {
+    flex: 1;
+    background-color: #0e110f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+}
+
+.auth-form-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Tab Switcher (Sign in / Create account) */
+.auth-tab-group {
+    display: flex;
+    background-color: #161917;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 36px;
+}
+
+.auth-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.auth-tab-btn.active {
+    background-color: var(--accent-mint);
+    color: #0e110f;
+    font-weight: 600;
+}
+
+.auth-tab-btn:hover:not(.active) {
+    color: var(--text-main);
+}
+
+/* Form Headings */
+.auth-heading {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.auth-subheading {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+/* Password with Show/Hide */
+.password-input-wrapper {
+    position: relative;
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-toggle-password:hover {
+    color: var(--text-main);
+}
+
+/* Links & Security Badge */
+.auth-link {
+    color: var(--accent-mint);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+.auth-security-notice {
+    font-size: 12px;
+    color: #6d726d;
+    text-align: center;
+    margin-top: 24px;
+    line-height: 1.5;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 900px) {
+    .auth-split-wrapper {
+        flex-direction: column;
+    }
+
+    .auth-hero-side {
+        min-height: 280px;
+        padding: 32px;
+    }
+
+    .auth-hero-title {
+        font-size: 36px;
+    }
+}
