@@ -172,7 +172,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173" , "http://localhost:5174")
+                List.of("http://localhost:5173" , "http://localhost:5174" , "https://secure-expense-tracker-one.vercel.app")
         );
 
         configuration.setAllowedMethods(
