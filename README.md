@@ -2,11 +2,11 @@
 
 A full-stack personal finance application to securely track daily expenses, set monthly budgets, and monitor category-wise spending.
 
-### Live Deployment Links
+🚀 **Live Demo:** [https://secure-expense-tracker-one.vercel.app](https://secure-expense-tracker-one.vercel.app)
 
-- **Live Demo (Frontend):** https://secure-expense-tracker-one.vercel.app
-- **Backend API:** https://secure-expense-tracker-api.onrender.com
-- **Swagger API Documentation:** https://secure-expense-tracker-api.onrender.com/swagger-ui/index.html
+**Backend API:** [https://secure-expense-tracker-api.onrender.com](https://secure-expense-tracker-api.onrender.com)
+
+**Swagger API Documentation:** [https://secure-expense-tracker-api.onrender.com/swagger-ui/index.html](https://secure-expense-tracker-api.onrender.com/swagger-ui/index.html)
 
 ---
 
@@ -36,27 +36,32 @@ A full-stack personal finance application to securely track daily expenses, set 
 | :--- | :--- |
 | **Frontend** | React 19, Vite 8, React Router 7, Material UI (MUI) |
 | **Backend** | Java 17, Spring Boot 4.1, Spring Security, JWT (`jjwt`), Spring Data JPA, Lombok |
-| **Database** | MySQL 8.0 (local Docker development), TiDB Cloud (production) |
-| **Deployment** | Vercel (frontend), Render (backend), TiDB Cloud (production database) |
+| **Database** | MySQL 8.0 (local development and Docker), TiDB Cloud (production database) |
+| **Deployment** | Vercel (React frontend hosting), Render (Spring Boot backend hosting), TiDB Cloud (production database hosting) |
 | **DevOps** | Docker, Docker Compose, Nginx |
 | **API Docs** | Springdoc OpenAPI (Swagger UI) |
 
 ---
 
-## Architecture
-
-The application separates local containerized development from cloud production hosting:
-
-### Production Architecture
+## Production Architecture
 
 ```mermaid
-flowchart LR
-    A["Browser"] --> B["Vercel (React Frontend)"]
-    B -- "HTTPS REST + JWT (VITE_API_BASE_URL)" --> C["Render (Spring Boot REST API)"]
-    C -- "JDBC / TLS" --> D["TiDB Cloud (Database)"]
+flowchart TD
+    A["Browser"] --> B["Vercel (React + Vite Frontend)"]
+    B -- "HTTPS API Requests" --> C["Render (Spring Boot REST API)"]
+    C -- "JDBC / MySQL-compatible connection" --> D["TiDB Cloud (Production Database)"]
 ```
 
-### Local Development Architecture (Docker)
+- **Vercel** hosts the React + Vite frontend (`https://secure-expense-tracker-one.vercel.app`).
+- **Render** hosts the Spring Boot REST API (`https://secure-expense-tracker-api.onrender.com`).
+- **TiDB Cloud** stores production application data.
+- The frontend communicates with the backend through the `VITE_API_BASE_URL` environment variable configured in Vercel.
+
+---
+
+## Local Development Architecture (Docker)
+
+For local containerized development, Docker Compose runs the frontend, backend, and MySQL database together on one machine:
 
 ```text
 Browser (http://localhost)
@@ -79,20 +84,6 @@ Browser (http://localhost)
                   │    MySQL Database (db:3306)   │
                   └───────────────────────────────┘
 ```
-
----
-
-## Production Deployment
-
-In production, each layer is hosted independently:
-
-```text
-Browser → Vercel (React frontend) → Render (Spring Boot REST API) → TiDB Cloud (database)
-```
-
-- **Frontend (Vercel):** Hosts the React + Vite Single Page Application at `https://secure-expense-tracker-one.vercel.app`. It reads the `VITE_API_BASE_URL` environment variable in `expense-tracker-frontend/src/services/api.js` to send API requests directly to the deployed Render backend.
-- **Backend (Render):** Runs the Dockerized Spring Boot REST API at `https://secure-expense-tracker-api.onrender.com`, handling JWT authentication, business logic, and Swagger OpenAPI docs. Database connection details and JWT secrets are supplied via Render environment variables.
-- **Database (TiDB Cloud):** Provides the managed MySQL-compatible cloud database connected to the Render backend.
 
 ---
 
@@ -134,20 +125,20 @@ Secure Expense Tracker/
 - [Docker](https://www.docker.com/) & Docker Compose installed
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/dixied3/Secure-Expense-Tracker.git
-cd "Secure Expense Tracker"
+cd Secure-Expense-Tracker
 ```
 
 ### 2. Create the `.env` file
+
 Copy `.env.example` to `.env` in the root folder (next to `docker-compose.yml`) and fill in your values:
 
 ```env
-# --- DATABASE ---
 MYSQL_ROOT_PASSWORD=your_mysql_password
 MYSQL_DATABASE=expense_tracker
 
-# --- BACKEND ---
 SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/expense_tracker
 SPRING_DATASOURCE_USERNAME=root
 SPRING_DATASOURCE_PASSWORD=your_mysql_password
@@ -157,11 +148,13 @@ JWT_SECRET=your_base64_jwt_secret_key
 > Make sure `MYSQL_ROOT_PASSWORD` and `SPRING_DATASOURCE_PASSWORD` match.
 
 ### 3. Build and start all containers
+
 ```bash
 docker compose up --build
 ```
 
 ### 4. Access the app
+
 - **Web App (Frontend via Nginx):** http://localhost
 - **Backend API:** http://localhost:8080
 - **Swagger UI:** http://localhost:8080/swagger-ui.html
@@ -171,14 +164,26 @@ docker compose up --build
 ## Running Locally (Without Docker)
 
 1. **Start MySQL** locally and create a database named `expense_tracker`.
-2. **Backend:**
+2. **Backend:**  
    Configure `expense-tracker/src/main/resources/application.properties` (or export `SPRING_DATASOURCE_*` and `JWT_SECRET` environment variables), then run:
+
    ```bash
    cd expense-tracker
    ./mvnw spring-boot:run
    ```
-3. **Frontend:**
-   By default, `expense-tracker-frontend/src/services/api.js` falls back to `http://localhost:8080` when `VITE_API_BASE_URL` is not set (or you can set `VITE_API_BASE_URL` in a local `.env` inside `expense-tracker-frontend/`). Run:
+
+3. **Frontend:**  
+   `expense-tracker-frontend/src/services/api.js` configures the backend base URL via:
+
+   ```javascript
+   const API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+   ```
+
+   - **Local development** automatically falls back to `http://localhost:8080` when `VITE_API_BASE_URL` is not set.
+   - **Production** uses `VITE_API_BASE_URL` configured in Vercel (`https://secure-expense-tracker-api.onrender.com`).
+
+   Install dependencies and start the Vite dev server:
+
    ```bash
    cd expense-tracker-frontend
    npm install
